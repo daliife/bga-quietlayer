@@ -41,6 +41,41 @@ export function relativeLuminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+export function contrastRatio(foreground: string, background: string): number {
+  const lighter = Math.max(relativeLuminance(foreground), relativeLuminance(background));
+  const darker = Math.min(relativeLuminance(foreground), relativeLuminance(background));
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
 export function contrastText(background: string): string {
-  return relativeLuminance(background) > 0.45 ? '#1a1a1a' : '#f7f7f5';
+  const light = '#f7f7f5';
+  const dark = '#1a1a1a';
+  return contrastRatio(light, background) >= contrastRatio(dark, background) ? light : dark;
+}
+
+export function readableMuted(
+  text: string,
+  bg: string,
+  surface: string,
+  start = 0.38,
+): string {
+  for (let amount = start; amount >= 0; amount -= 0.02) {
+    const mixed = mixHex(text, bg, amount);
+    if (contrastRatio(mixed, bg) >= 4.5 && contrastRatio(mixed, surface) >= 4.5) {
+      return mixed;
+    }
+  }
+
+  return normalizeHex(text);
+}
+
+export function readableControlBorder(surface: string, text: string, start = 0.28): string {
+  for (let amount = start; amount <= 1; amount += 0.02) {
+    const mixed = mixHex(surface, text, amount);
+    if (contrastRatio(mixed, surface) >= 3) {
+      return mixed;
+    }
+  }
+
+  return normalizeHex(text);
 }

@@ -4,8 +4,7 @@ import { resolveTheme } from '@/engine/resolve';
 import type { QuietLayerSettings } from '@/settings/types';
 
 const ROOT = `html[data-bga-quietlayer="on"]:not(.dark):not([data-theme="dark"])`;
-const TABLE = `${ROOT}:has(${SELECTORS.gametableBox.value})`;
-const SITE = `${ROOT}:not(:has(${SELECTORS.gametableBox.value}))`;
+const SITE = `${ROOT}:not(:has(${SELECTORS.gameInterface.value}))`;
 const GAME = `${ROOT} ${SELECTORS.gameInterface.value}`;
 
 export interface GenerateCssContext {
@@ -27,12 +26,11 @@ export function generateCss(
   font-size: var(--ql-font-size);
   line-height: var(--ql-line-height);`
     : '';
-  const tableBackground = theme.isDark
+  const compactLineHeight = theme.applyFont
     ? `
-${TABLE},
-${TABLE} body {
-  background: var(--ql-bg) !important;
-  background-image: none !important;
+${ROOT} ${SELECTORS.playerMenu.value},
+${ROOT} ${SELECTORS.tableListItem.value} {
+  line-height: normal;
 }`
     : '';
   const profileCss = generateGameProfileCss(context.gameName ?? null, theme);
@@ -45,6 +43,8 @@ ${ROOT} {
   --ql-text: ${theme.text};
   --ql-muted: ${theme.muted};
   --ql-border: ${theme.border};
+  --ql-hairline: ${theme.hairline};
+  --ql-control-border: ${theme.controlBorder};
   --ql-border-width: ${theme.borderWidth};
   --ql-accent: ${theme.accent};
   --ql-accent-hover: ${theme.accentHover};
@@ -59,11 +59,13 @@ ${ROOT} {
   --ql-gap: ${theme.gap};
   --ql-footer-bg: ${theme.footerBg};
   --ql-footer-text: ${theme.footerText};
+  --ql-footer-muted: ${theme.footerMuted};
+  --ql-card-border: ${theme.cardBorder};
+  --ql-danger: #c4332f;
   --palette-bga-main-bgcolor: var(--ql-bg);
   --palette-bga-whitebg: var(--ql-surface);
   --palette-bga-gray-244: var(--ql-bg);
   --palette-bga-gray-233: var(--ql-surface-muted);
-  --palette-bga-gray-211: var(--ql-border);
   --bga-button-primary: var(--ql-accent);
   --bga-button-primary-hover: var(--ql-accent-hover);
   --bga-button-primary-active: var(--ql-accent-hover);
@@ -71,24 +73,19 @@ ${ROOT} {
   color: var(--ql-text);
 }
 
-${SITE} {
+${SITE},
+${SITE} body {
   background: var(--ql-bg) !important;
-}
-
-${SITE} body:not(.game_interface) {
-  background: var(--ql-bg) !important;
+  background-image: none !important;
   color: var(--ql-text);${fontRule}
 }
 
 ${SITE} ${SELECTORS.pageContent.value},
 ${SITE} ${SELECTORS.mainContent.value} {
-  background: var(--ql-bg) !important;
+  background: transparent !important;
 }
-${tableBackground}
 
-${ROOT} body:not(.game_interface) {
-  color: var(--ql-text);${fontRule}
-}
+${theme.applyFont ? `${ROOT} body {${fontRule}\n}` : ''}
 
 ${ROOT} ${SELECTORS.topbar.value},
 ${ROOT} ${SELECTORS.menuBar.value},
@@ -96,13 +93,22 @@ ${ROOT} ${SELECTORS.menuSubbar.value},
 ${ROOT} ${SELECTORS.subMenu.value} {
   background: var(--ql-surface) !important;
   background-image: none !important;
-  box-shadow: var(--ql-shadow) !important;
-  border-bottom: var(--ql-border-width) solid var(--ql-border);
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--ql-hairline);
   color: var(--ql-text);
 }
 
+${ROOT} ${SELECTORS.menuItem.value},
+${ROOT} ${SELECTORS.menuItem.value}${SELECTORS.bgaLink.value},
 ${ROOT} ${SELECTORS.subMenuItem.value} {
   color: var(--ql-muted) !important;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+${ROOT} ${SELECTORS.menuItemActive.value},
+${ROOT} ${SELECTORS.menuItemActive.value}${SELECTORS.bgaLink.value} {
+  color: var(--ql-text) !important;
 }
 
 ${ROOT} ${SELECTORS.subMenuItemActive.value} {
@@ -115,21 +121,114 @@ ${ROOT} ${SELECTORS.bgaLink.value} {
 
 ${ROOT} ${SELECTORS.omniForm.value} {
   background: var(--ql-surface-muted) !important;
-  border: var(--ql-border-width) solid var(--ql-border) !important;
+  border: 1px solid var(--ql-hairline) !important;
+  border-radius: 999px 0 0 999px !important;
+  box-shadow: none !important;
+  color: var(--ql-text);
+}
+
+${ROOT} ${SELECTORS.omniButton.value} {
+  background: var(--ql-accent) !important;
+  background-image: none !important;
+  border-radius: 0 999px 999px 0 !important;
+  box-shadow: none !important;
+}
+
+${ROOT} ${SELECTORS.omniInput.value}::placeholder,
+${ROOT} ${SELECTORS.omniPlaceholder.value} {
+  color: var(--ql-muted) !important;
+  opacity: 1;
+}
+
+${ROOT} ${SELECTORS.langSwitcher.value},
+${ROOT} ${SELECTORS.langSwitcher.value} button,
+${ROOT} ${SELECTORS.langSwitcher.value} .bga-link {
+  color: var(--ql-link) !important;
+}
+
+${ROOT} ${SELECTORS.dropdownList.value} {
+  background: var(--ql-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--ql-control-border) !important;
   border-radius: var(--ql-radius) !important;
   box-shadow: none !important;
   color: var(--ql-text);
 }
 
-${ROOT} ${SELECTORS.langRedirection.value} {
+${ROOT} ${SELECTORS.languageGrid.value} {
   background: var(--ql-surface) !important;
-  border: var(--ql-border-width) solid var(--ql-border) !important;
-  border-radius: var(--ql-radius) !important;
-  box-shadow: var(--ql-shadow) !important;
+  background-image: none !important;
+}
+
+${ROOT} ${SELECTORS.languageOption.value} {
+  background: var(--ql-surface) !important;
+  background-image: none !important;
+  border-color: var(--ql-control-border) !important;
+  color: var(--ql-text) !important;
+}
+
+${ROOT} ${SELECTORS.languageOption.value}:hover {
+  background: var(--ql-surface-muted) !important;
+  color: var(--ql-text) !important;
+}
+
+${ROOT} ${SELECTORS.playerMenu.value},
+${ROOT} ${SELECTORS.playerMenuTop.value},
+${ROOT} ${SELECTORS.playerMenuBottom.value} {
+  background: var(--ql-surface) !important;
+  background-image: none !important;
   color: var(--ql-text);
 }
 
-${ROOT} ${SELECTORS.gameBrowserPanel.value},
+${ROOT} ${SELECTORS.gray211Text.value} {
+  color: var(--ql-muted) !important;
+}
+
+${ROOT} ${SELECTORS.langRedirection.value} {
+  background: var(--ql-surface) !important;
+  border: var(--ql-card-border) !important;
+  border-radius: var(--ql-radius) !important;
+  box-shadow: none !important;
+  color: var(--ql-text);
+}
+
+${ROOT} ${SELECTORS.gameBrowserPanel.value} {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0;
+  box-shadow: none !important;
+  padding-block: var(--ql-gap);
+}
+
+${ROOT} ${SELECTORS.gameBrowserTitle.value} {
+  color: var(--ql-text) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.03em;
+}
+
+${ROOT} ${SELECTORS.filterTag.value} {
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+${ROOT} ${SELECTORS.gameItemBordered.value},
+${ROOT} ${SELECTORS.gameItemMask.value} {
+  border-radius: var(--ql-radius) !important;
+  overflow: hidden;
+}
+
+${ROOT} ${SELECTORS.grayTray.value} {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+${ROOT} ${SELECTORS.pageSection.value},
+${ROOT} ${SELECTORS.pageSectionLegacy.value} {
+  margin-bottom: var(--ql-gap);
+}
+
 ${ROOT} ${SELECTORS.pageSectionContent.value},
 ${ROOT} ${SELECTORS.pageSectionLegacyContent.value},
 ${ROOT} ${SELECTORS.portletContent.value},
@@ -139,15 +238,37 @@ ${ROOT} ${SELECTORS.blockPanel.value},
 ${ROOT} ${SELECTORS.whiteblock.value},
 ${ROOT} ${SELECTORS.activePlayer.value},
 ${ROOT} ${SELECTORS.gametableBox.value},
-${ROOT} ${SELECTORS.pageheader.value},
 ${ROOT} ${SELECTORS.gamesetupPanel.value},
-${ROOT} ${SELECTORS.tableListItemMain.value},
+${ROOT} ${SELECTORS.tableListItem.value},
 ${ROOT} ${SELECTORS.chatWindowLogs.value} {
   background-color: var(--ql-surface) !important;
   background-image: none !important;
-  border: var(--ql-border-width) solid var(--ql-border);
+  border: var(--ql-card-border);
   border-radius: var(--ql-radius);
-  box-shadow: var(--ql-shadow) !important;
+  box-shadow: none !important;
+  color: var(--ql-text);
+}
+
+${ROOT} ${SELECTORS.pageheader.value} {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0;
+  box-shadow: none !important;
+  color: var(--ql-text);
+}
+
+${ROOT} ${SELECTORS.gametableBox.value} {
+  padding: var(--ql-pad);
+}
+
+${ROOT} ${SELECTORS.tableListItem.value} {
+  box-sizing: border-box;
+}
+
+${ROOT} ${SELECTORS.tableListItemMain.value},
+${ROOT} ${SELECTORS.tableListItemPlayers.value} {
+  background: var(--ql-surface) !important;
+  background-image: none !important;
   color: var(--ql-text);
 }
 
@@ -163,6 +284,8 @@ ${ROOT} ${SELECTORS.portletTitle.value},
 ${ROOT} ${SELECTORS.gameInfoLabel.value},
 ${ROOT} ${SELECTORS.gameoptionDescription.value} {
   color: var(--ql-muted) !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 
 ${ROOT} ${SELECTORS.pageSectionShadow.value},
@@ -170,17 +293,45 @@ ${ROOT} ${SELECTORS.shadowMedium.value},
 ${ROOT} ${SELECTORS.shadowStrong.value},
 ${ROOT} ${SELECTORS.hoverShadow.value},
 ${ROOT} ${SELECTORS.modalShadow.value} {
-  box-shadow: var(--ql-shadow) !important;
+  box-shadow: none !important;
+}
+
+${ROOT} ${SELECTORS.bgabutton.value},
+${ROOT} ${SELECTORS.bgaButton.value} {
+  background-image: none !important;
+  box-shadow: none !important;
+  border-radius: var(--ql-radius) !important;
+  font-weight: 550;
+}
+
+${ROOT} ${SELECTORS.bgabutton.value}:focus-visible,
+${ROOT} ${SELECTORS.bgaButton.value}:focus-visible,
+${ROOT} ${SELECTORS.filterTag.value}:focus-visible,
+${ROOT} ${SELECTORS.languageOption.value}:focus-visible,
+${ROOT} ${SELECTORS.omniButton.value}:focus-visible {
+  outline: 2px solid var(--ql-accent) !important;
+  outline-offset: 2px;
 }
 
 ${ROOT} ${SELECTORS.bgabuttonGray.value},
-${ROOT} ${SELECTORS.bgaButton.value}:not(.bga-button--blue) {
+${ROOT} ${SELECTORS.bgaButton.value}:not(${SELECTORS.bgaButtonBlue.value}):not(${SELECTORS.bgaButtonTeal.value}) {
   background: var(--ql-surface) !important;
   background-image: none !important;
-  border: var(--ql-border-width) solid var(--ql-border) !important;
-  border-radius: var(--ql-radius) !important;
-  box-shadow: var(--ql-shadow) !important;
+  border: 1px solid var(--ql-control-border) !important;
   color: var(--ql-text) !important;
+}
+
+${ROOT} ${SELECTORS.bgabuttonGray.value}:hover,
+${ROOT} ${SELECTORS.bgaButton.value}:not(${SELECTORS.bgaButtonBlue.value}):not(${SELECTORS.bgaButtonTeal.value}):hover {
+  background: var(--ql-surface-muted) !important;
+}
+
+${ROOT} ${SELECTORS.bgaButtonTeal.value} {
+  background: #0b6f7c !important;
+  background-image: none !important;
+  border-color: #0b6f7c !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
 }
 
 ${ROOT} ${SELECTORS.bgabuttonBlue.value},
@@ -188,8 +339,6 @@ ${ROOT} ${SELECTORS.bgaButtonBlue.value} {
   background: var(--ql-accent) !important;
   background-image: none !important;
   border-color: var(--ql-accent) !important;
-  border-radius: var(--ql-radius) !important;
-  box-shadow: none !important;
   color: var(--ql-accent-text) !important;
 }
 
@@ -199,14 +348,95 @@ ${ROOT} ${SELECTORS.bgaButtonBlue.value}:hover {
   border-color: var(--ql-accent-hover) !important;
 }
 
+${ROOT} ${SELECTORS.bgabuttonRed.value} {
+  background: var(--ql-danger) !important;
+  background-image: none !important;
+  border-color: var(--ql-danger) !important;
+  color: #ffffff !important;
+}
+
+${ROOT} ${SELECTORS.bgabuttonPurple.value} {
+  background: #6a279e !important;
+  background-image: none !important;
+  border-color: #6a279e !important;
+  color: #ffffff !important;
+}
+
+${ROOT} ${SELECTORS.bgabuttonGreen.value} {
+  background: #4f6b1d !important;
+  background-image: none !important;
+  border-color: #4f6b1d !important;
+  color: #ffffff !important;
+}
+
+${ROOT} ${SELECTORS.bgabuttonYellow.value} {
+  background: #e0d23a !important;
+  background-image: none !important;
+  border-color: #e0d23a !important;
+  color: #1a1a1a !important;
+}
+
+${ROOT} ${SELECTORS.bgabuttonDarkgray.value} {
+  background: #5c5c5c !important;
+  background-image: none !important;
+  border-color: #5c5c5c !important;
+  color: #ffffff !important;
+}
+
+${ROOT} ${SELECTORS.bgabuttonDisabled.value} {
+  background: var(--ql-surface-muted) !important;
+  border-color: var(--ql-hairline) !important;
+  color: var(--ql-muted) !important;
+}
+
+${ROOT} ${SELECTORS.nativeSelect.value},
+${ROOT} ${SELECTORS.dijitTextBox.value},
+${ROOT} ${SELECTORS.dijitSelect.value},
+${ROOT} ${SELECTORS.dijitComboBox.value} {
+  background-color: var(--ql-surface) !important;
+  border: 1px solid var(--ql-control-border) !important;
+  border-radius: var(--ql-radius) !important;
+  color: var(--ql-text) !important;
+  box-shadow: none !important;
+}
+
+${ROOT} ${SELECTORS.dijitMenu.value} {
+  background: var(--ql-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--ql-control-border) !important;
+  border-radius: var(--ql-radius) !important;
+  color: var(--ql-text) !important;
+  box-shadow: none !important;
+}
+
+${ROOT} ${SELECTORS.dijitMenuItem.value} {
+  color: var(--ql-text) !important;
+}
+
+${ROOT} ${SELECTORS.dijitMenuItem.value}:hover,
+${ROOT} ${SELECTORS.dijitMenuItemHover.value},
+${ROOT} ${SELECTORS.dijitMenuItemSelected.value} {
+  background: var(--ql-surface-muted) !important;
+  color: var(--ql-text) !important;
+}
+
 ${ROOT} ${SELECTORS.footer.value} {
   background: var(--ql-footer-bg) !important;
   background-image: none !important;
-  color: var(--ql-footer-text);
+  border-top: 0;
+  color: var(--ql-footer-text) !important;
 }
 
-${ROOT} ${SELECTORS.footer.value} a {
-  color: var(--ql-footer-text);
+${ROOT} ${SELECTORS.footer.value} a,
+${ROOT} ${SELECTORS.footer.value} h3 {
+  color: var(--ql-footer-muted) !important;
+}
+
+${ROOT} ${SELECTORS.footerTopButton.value} {
+  background: var(--ql-footer-bg) !important;
+  background-image: none !important;
+  color: var(--ql-footer-text) !important;
+  box-shadow: none !important;
 }
 
 ${ROOT} ${SELECTORS.chatWindowLogsZone.value} {
@@ -223,11 +453,11 @@ ${GAME} ${SELECTORS.rightSide.value} {
 ${GAME} ${SELECTORS.logs.value} {
   background: var(--ql-surface) !important;
   background-image: none !important;
-  border: var(--ql-border-width) solid var(--ql-border);
+  border: var(--ql-card-border);
   border-radius: var(--ql-radius);
-  box-shadow: var(--ql-shadow) !important;
+  box-shadow: none !important;
   padding: var(--ql-pad);
 }
-${profileCss ? `\n${profileCss}` : ''}
+${compactLineHeight}${profileCss ? `\n${profileCss}` : ''}
 `.trim();
 }

@@ -13,7 +13,7 @@ The MVP visual layer is in place:
 - Enable / disable QuietLayer from the popup
 - Quiet Light, Neutral Soft, Focus Compact, and Quiet Dark presets
 - Local settings persistence
-- Site chrome for catalog, game panels, news, community, table lists, and table lobbies
+- A flatter, more modern site chrome: open layouts, quiet surfaces, hairline cards, and a plain footer
 - A separate in-game chrome layer for player panels and logs
 - Empty game-profile registry, ready for later per-game CSS modules
 

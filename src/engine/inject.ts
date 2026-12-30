@@ -14,7 +14,10 @@ export function applyCss(css: string, doc: Document = document): HTMLStyleElemen
     (doc.head ?? doc.documentElement).appendChild(style);
   }
 
-  style.textContent = css;
+  if (style.textContent !== css) {
+    style.textContent = css;
+  }
+
   return style;
 }
 

@@ -10,8 +10,9 @@ describe('generateCss', () => {
   it('generates Quiet Light tokens and verified site selectors', () => {
     const css = generateCss(DEFAULT_SETTINGS);
 
-    expect(css).toContain('--ql-bg: #f3f3f1');
+    expect(css).toContain('--ql-bg: #f5f5f3');
     expect(css).toContain('--ql-accent: #1a57a7');
+    expect(css).toContain('ui-sans-serif');
     expect(css).toContain('#topbar');
     expect(css).toContain('.bga-menu-bar');
     expect(css).toContain('.bga-sub-menu');
@@ -22,27 +23,49 @@ describe('generateCss', () => {
     expect(css).toContain('.pagesection__title');
     expect(css).toContain('.active_player');
     expect(css).toContain('.bgabutton_blue');
+    expect(css).toContain('.bgabutton_red');
     expect(css).toContain('.bga-table-list-item__main');
+    expect(css).toContain('.bga-table-list-item__players-list');
+    expect(css).toContain('.bga-table-list-item {\n  box-sizing: border-box;\n}');
+    expect(css).toContain('.bga-player-menu,\nhtml[data-bga-quietlayer="on"]:not(.dark):not([data-theme="dark"]) .bga-table-list-item {\n  line-height: normal;\n}');
+    expect(css).not.toContain('.bga-table-list-item {\n  overflow: hidden;\n}');
     expect(css).toContain('.portlet__content');
     expect(css).toContain('.chatwindowlogs');
+    expect(css).toContain('.bga-omni-bar_button');
+    expect(css).toContain('.bga-omni-bar input::placeholder');
+    expect(css).toContain('.bga-omni-bar input[readonly]');
+    expect(css).toContain('.bga-dropdown__list');
+    expect(css).toContain('.bga-preferences-languages-list__element');
+    expect(css).toContain('.bga-player-menu');
+    expect(css).toContain('.dijitMenu');
+    expect(css).toContain('.bgabutton_disabled');
+    expect(css).toContain('.bgabutton_purple');
+    expect(css).toContain('.bga-button--teal');
+    expect(css).toContain('.text-bga-gray-211');
+    expect(css).not.toContain('pointer-events');
+    expect(css).not.toContain('display: none');
+    expect(css).not.toContain('visibility: hidden');
+    expect(css).toContain('.bga-game-item__bordered');
+    expect(css).toContain('.bg-bga-gray-211');
+    expect(css).toContain('#overall_footer_topbutton');
+    expect(css).toContain('--ql-footer-bg: #161616');
+    expect(css).toContain('--ql-card-border: 1px solid #e4e4e4');
     expect(css).toContain('--bga-player-panel-background');
     expect(css).toContain('body.game_interface #logs');
-    expect(css).not.toContain('.bgabutton_red');
     expect(css).not.toContain('.progressbar_reputation');
-    expect(css).not.toContain('.bga-filter-tag');
     expect(css).not.toContain('.bga-table-list-item__background');
     expect(css).not.toContain('.game_image');
     expect(css).not.toContain('#game_play_area');
     expect(css).not.toContain('svelte-');
   });
 
-  it('keeps table wood backgrounds in light presets and replaces them in Quiet Dark', () => {
+  it('replaces wood backgrounds on site and table pages without touching game boards', () => {
     const light = generateCss(DEFAULT_SETTINGS);
     const dark = generateCss(settingsFromPreset('quiet-dark'));
 
-    expect(light).toContain(':not(:has(#gametable_box))');
-    expect(dark).toContain('--ql-bg: #171717');
-    expect(dark).toContain(':has(#gametable_box)');
+    expect(light).toContain(':not(:has(body.game_interface))');
+    expect(light).toContain('background-image: none !important');
+    expect(dark).toContain('--ql-bg: #141414');
     expect(dark).toContain('background-image: none !important');
   });
 
@@ -51,10 +74,10 @@ describe('generateCss', () => {
     const compact = generateCss(settingsFromPreset('focus-compact'));
     const dark = generateCss(settingsFromPreset('quiet-dark'));
 
-    expect(soft).toContain('--ql-bg: #f3eee6');
+    expect(soft).toContain('--ql-bg: #f4efe7');
     expect(compact).toContain('--ql-pad: 8px');
-    expect(dark).toContain('--ql-accent: #4d8fd6');
-    expect(dark).toContain('--ql-text: #ececec');
+    expect(dark).toContain('--ql-accent: #2f6fbf');
+    expect(dark).toContain('--ql-text: #f2f2f2');
   });
 
   it('applies user overrides without changing the selected preset id', () => {

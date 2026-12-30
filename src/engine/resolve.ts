@@ -1,4 +1,11 @@
-import { contrastText, mixHex, normalizeHex, relativeLuminance } from './color';
+import {
+  contrastText,
+  mixHex,
+  normalizeHex,
+  readableControlBorder,
+  readableMuted,
+  relativeLuminance,
+} from './color';
 import type { QuietLayerSettings } from '@/settings/types';
 
 export interface ResolvedTheme {
@@ -9,6 +16,8 @@ export interface ResolvedTheme {
   text: string;
   muted: string;
   border: string;
+  hairline: string;
+  controlBorder: string;
   borderWidth: string;
   accent: string;
   accentHover: string;
@@ -23,6 +32,8 @@ export interface ResolvedTheme {
   gap: string;
   footerBg: string;
   footerText: string;
+  footerMuted: string;
+  cardBorder: string;
   applyFont: boolean;
 }
 
@@ -45,11 +56,13 @@ export function resolveTheme(settings: QuietLayerSettings): ResolvedTheme {
   const text = normalizeHex(settings.text);
   const isDark = relativeLuminance(bg) < 0.35;
   const density = DENSITY[settings.density];
+  const hairline = mixHex(surface, text, 0.12);
+  const controlBorder = readableControlBorder(surface, text, isDark ? 0.34 : 0.28);
   const border =
     settings.borderStyle === 'none'
       ? 'transparent'
       : mixHex(surface, text, settings.borderStyle === 'strong' ? 0.28 : 0.14);
-  const accent = isDark ? '#4d8fd6' : '#1a57a7';
+  const accent = isDark ? '#2f6fbf' : '#1a57a7';
 
   return {
     isDark,
@@ -57,11 +70,13 @@ export function resolveTheme(settings: QuietLayerSettings): ResolvedTheme {
     surface,
     surfaceMuted: mixHex(surface, bg, 0.55),
     text,
-    muted: mixHex(text, bg, 0.38),
+    muted: readableMuted(text, bg, surface),
     border,
+    hairline,
+    controlBorder,
     borderWidth: settings.borderStyle === 'none' ? '0px' : '1px',
     accent,
-    accentHover: isDark ? '#6aa3e0' : '#154a8f',
+    accentHover: isDark ? '#3072c4' : '#154a8f',
     accentText: contrastText(accent),
     link: isDark ? '#8cb4e0' : '#1a57a7',
     radius: `${settings.borderRadius}px`,
@@ -71,8 +86,11 @@ export function resolveTheme(settings: QuietLayerSettings): ResolvedTheme {
     lineHeight: String(settings.lineHeight),
     pad: density.pad,
     gap: density.gap,
-    footerBg: isDark ? '#101010' : '#1f1f1f',
-    footerText: '#f3f3f1',
+    footerBg: isDark ? '#0d0d0d' : '#161616',
+    footerText: '#f4f4f2',
+    footerMuted: '#b8b8b4',
+    cardBorder:
+      settings.borderStyle === 'none' ? `1px solid ${hairline}` : `1px solid ${border}`,
     applyFont: settings.fontFamily !== 'bga',
   };
 }

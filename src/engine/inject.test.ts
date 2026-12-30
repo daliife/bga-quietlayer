@@ -15,6 +15,11 @@ describe('style injection', () => {
     const styles = document.querySelectorAll(`#${STYLE_ELEMENT_ID}`);
     expect(styles).toHaveLength(1);
     expect(getStyleElement()?.textContent).toBe('html { color: blue; }');
+
+    const style = getStyleElement();
+    applyCss('html { color: blue; }');
+    expect(getStyleElement()).toBe(style);
+    expect(getStyleElement()?.textContent).toBe('html { color: blue; }');
   });
 
   it('removes the stylesheet cleanly', () => {
