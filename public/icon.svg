@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="QuietLayer">
+  <circle cx="64" cy="64" r="60" fill="#2c2c2c"/>
+  <rect x="34" y="40" width="60" height="12" rx="6" fill="#f6f6f4"/>
+  <rect x="40" y="58" width="48" height="12" rx="6" fill="#d4d4d0"/>
+  <rect x="46" y="76" width="36" height="12" rx="6" fill="#b0b0ac"/>
+</svg>

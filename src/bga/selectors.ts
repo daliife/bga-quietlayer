@@ -1,0 +1,199 @@
+/**
+ * Central BGA selector registry.
+ * `verified: true` means the selector was confirmed on the live site or in BGA's current CSS.
+ * Unverified selectors must not be used by the default theme.
+ */
+export const SELECTORS = {
+  html: { value: 'html', verified: true, purpose: 'Root element and theme tokens' },
+  body: { value: 'body', verified: true, purpose: 'Page body, including #ebd-body' },
+  topbar: { value: '#topbar', verified: true, purpose: 'Main site header bar' },
+  menuBar: { value: '.bga-menu-bar', verified: true, purpose: 'Primary navigation bar' },
+  menuSubbar: { value: '.bga-menu-subbar', verified: true, purpose: 'Secondary navigation bar' },
+  subMenu: { value: '.bga-sub-menu', verified: true, purpose: 'Desktop games submenu bar' },
+  subMenuItem: { value: '.bga-sub-menu-item', verified: true, purpose: 'Desktop submenu links' },
+  subMenuItemActive: {
+    value: '.bga-sub-menu-item--active',
+    verified: true,
+    purpose: 'Active desktop submenu link',
+  },
+  menuItem: {
+    value: '.bga-menu-bar-items__menu-item',
+    verified: true,
+    purpose: 'Primary navigation links',
+  },
+  bgaLink: { value: '.bga-link', verified: true, purpose: 'Standard BGA text links' },
+  omniBar: { value: '.bga-omni-bar', verified: true, purpose: 'Header search bar wrapper' },
+  omniForm: { value: '.bga-omni-bar form', verified: true, purpose: 'Header search field' },
+  langRedirection: {
+    value: '#lang_redirection',
+    verified: true,
+    purpose: 'Language suggestion banner',
+  },
+  footer: { value: '#overall-footer', verified: true, purpose: 'Site footer' },
+  pageContent: { value: '#page-content', verified: true, purpose: 'Main page content wrapper' },
+  mainContent: { value: '#main-content', verified: true, purpose: 'Inner main content wrapper' },
+  pageSection: { value: '.bga-page-section', verified: true, purpose: 'Standard page section wrapper' },
+  pageSectionContent: {
+    value: '.bga-page-section__content',
+    verified: true,
+    purpose: 'Inner surface of a page section',
+  },
+  pageSectionTitle: {
+    value: '.bga-page-section__title',
+    verified: true,
+    purpose: 'Page section heading',
+  },
+  pageSectionShadow: {
+    value: '.bga-page-section-shadow',
+    verified: true,
+    purpose: 'Section drop shadow utility',
+  },
+  gameBrowserPanel: {
+    value: '.bga-game-browser__panel',
+    verified: true,
+    purpose: 'Catalog filter and carousel panels',
+  },
+  gameBrowserTitle: {
+    value: '.bga-game-browser-panel-title__button',
+    verified: true,
+    purpose: 'Catalog section titles',
+  },
+  filterTag: { value: '.bga-filter-tag', verified: true, purpose: 'Catalog filter chips' },
+  filterTagActive: {
+    value: '.bga-filter-tag--active',
+    verified: true,
+    purpose: 'Selected catalog filter chip',
+  },
+  gameItem: { value: '.bga-game-item', verified: true, purpose: 'Catalog game tile link' },
+  gamePanel: { value: '.bga-game-panel', verified: true, purpose: 'Game panel page wrapper' },
+  gamePanelContent: {
+    value: '.bga-game-panel__content-wrapper',
+    verified: true,
+    purpose: 'Game panel content wrapper',
+  },
+  blockPanel: { value: '.block-panel', verified: true, purpose: 'Game panel block container' },
+  panelBlock: { value: '.panel-block', verified: true, purpose: 'Game panel inner block' },
+  rankingEntry: { value: '.bga-ranking-entry', verified: true, purpose: 'Ranking list row' },
+  gameInfoLabel: { value: '.game-info__label', verified: true, purpose: 'Game metadata label' },
+  roundedbox: { value: '.roundedbox', verified: true, purpose: 'Legacy rounded container' },
+  gametableBox: { value: '#gametable_box', verified: true, purpose: 'Table lobby header panel' },
+  pageheader: { value: '#pageheader', verified: true, purpose: 'Table lobby inner header surface' },
+  gamesetupPanel: { value: '#gamesetup_panel', verified: true, purpose: 'Table setup and options panel' },
+  pageSectionLegacy: { value: '.pagesection', verified: true, purpose: 'Legacy table page section' },
+  pageSectionLegacyTitle: {
+    value: '.pagesection__title',
+    verified: true,
+    purpose: 'Legacy table section heading',
+  },
+  pageSectionLegacyContent: {
+    value: '.pagesection__content',
+    verified: true,
+    purpose: 'Legacy table section surface',
+  },
+  gameoptionDescription: {
+    value: '.gameoption_description',
+    verified: true,
+    purpose: 'Table option label',
+  },
+  activePlayer: { value: '.active_player', verified: true, purpose: 'Table player card' },
+  reputationBar: {
+    value: '.progressbar_reputation',
+    verified: true,
+    purpose: 'Player reputation bar; keep original status colors',
+  },
+  bgabutton: { value: '.bgabutton', verified: true, purpose: 'Legacy BGA button' },
+  bgabuttonBlue: { value: '.bgabutton_blue', verified: true, purpose: 'Legacy primary button' },
+  bgabuttonGray: { value: '.bgabutton_gray', verified: true, purpose: 'Legacy secondary button' },
+  bgabuttonRed: { value: '.bgabutton_red', verified: true, purpose: 'Legacy destructive or join button' },
+  bgaButton: { value: '.bga-button', verified: true, purpose: 'Current BGA button' },
+  bgaButtonBlue: { value: '.bga-button--blue', verified: true, purpose: 'Current primary button' },
+  shadowMedium: { value: '.bga-item-shadow-medium', verified: true, purpose: 'Medium item shadow' },
+  shadowStrong: { value: '.bga-item-shadow-strong', verified: true, purpose: 'Strong item shadow' },
+  hoverShadow: { value: '.bga-hover-shadow', verified: true, purpose: 'Hover shadow utility' },
+  modalShadow: { value: '.bga-modal-shadow', verified: true, purpose: 'Modal shadow utility' },
+  whiteblock: {
+    value: '.whiteblock',
+    verified: true,
+    purpose: 'Table and game chrome grouping container',
+  },
+  playerBoard: {
+    value: '.player-board',
+    verified: true,
+    purpose: 'Player panel chrome; CSS-confirmed, live in-game pending',
+  },
+  logs: {
+    value: '#logs',
+    verified: true,
+    purpose: 'Game log container; CSS-confirmed, live in-game pending',
+  },
+  gameInterface: {
+    value: 'body.game_interface',
+    verified: true,
+    purpose: 'In-game page body flag; CSS-confirmed, live in-game pending',
+  },
+  tableModule: { value: '#table-module', verified: true, purpose: 'Table lobby module wrapper' },
+  tableListItem: {
+    value: '.bga-table-list-item',
+    verified: true,
+    purpose: 'Current table listing card',
+  },
+  tableListItemMain: {
+    value: '.bga-table-list-item__main',
+    verified: true,
+    purpose: 'Table listing card body; keep the colored header intact',
+  },
+  tableListItemBackground: {
+    value: '.bga-table-list-item__background',
+    verified: true,
+    purpose: 'Table listing status color; do not restyle by default',
+  },
+  communityModule: {
+    value: '#community-module',
+    verified: true,
+    purpose: 'Community page module wrapper',
+  },
+  headlinesModule: {
+    value: '#headlines-module',
+    verified: true,
+    purpose: 'News page module wrapper',
+  },
+  newsFullBlock: { value: '.news-full-block', verified: true, purpose: 'News article block' },
+  portlet: { value: '.portlet', verified: true, purpose: 'News sidebar portlet' },
+  portletTitle: { value: '.portlet__title', verified: true, purpose: 'News sidebar portlet heading' },
+  portletContent: {
+    value: '.portlet__content',
+    verified: true,
+    purpose: 'News sidebar portlet surface',
+  },
+  controlPanelMenu: {
+    value: '.controlpanelmenu',
+    verified: true,
+    purpose: 'Community and control panel menu surface',
+  },
+  chatWindowLogs: {
+    value: '.chatwindowlogs',
+    verified: true,
+    purpose: 'Chat window log panel',
+  },
+  chatWindowLogsZone: {
+    value: '.chatwindowlogs_zone',
+    verified: true,
+    purpose: 'Chat window message list',
+  },
+  leftSide: {
+    value: '#left-side',
+    verified: true,
+    purpose: 'In-game left chrome column; CSS-confirmed, live in-game pending',
+  },
+  rightSide: {
+    value: '#right-side',
+    verified: true,
+    purpose: 'In-game right chrome column; CSS-confirmed, live in-game pending',
+  },
+} as const;
+
+export type SelectorKey = keyof typeof SELECTORS;
+
+export function selector(key: SelectorKey): string {
+  return SELECTORS[key].value;
+}
