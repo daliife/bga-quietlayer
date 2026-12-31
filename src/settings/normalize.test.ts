@@ -36,6 +36,25 @@ describe('normalizeSettings', () => {
     ).toEqual(settingsFromPreset('neutral-soft'));
   });
 
+  it('keeps a supported language and repairs an unknown one', () => {
+    expect(
+      normalizeSettings({
+        ...DEFAULT_SETTINGS,
+        locale: 'ca',
+      }),
+    ).toEqual({
+      ...DEFAULT_SETTINGS,
+      locale: 'ca',
+    });
+
+    expect(
+      normalizeSettings({
+        ...DEFAULT_SETTINGS,
+        locale: 'ja' as never,
+      }),
+    ).toEqual(DEFAULT_SETTINGS);
+  });
+
   it('clamps numeric controls and rejects invalid colors', () => {
     expect(
       normalizeSettings({

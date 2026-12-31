@@ -66,6 +66,7 @@ ${ROOT} {
   --palette-bga-whitebg: var(--ql-surface);
   --palette-bga-gray-244: var(--ql-bg);
   --palette-bga-gray-233: var(--ql-surface-muted);
+  --palette-bga-link: var(--ql-link);
   --bga-button-primary: var(--ql-accent);
   --bga-button-primary-hover: var(--ql-accent-hover);
   --bga-button-primary-active: var(--ql-accent-hover);
@@ -117,6 +118,10 @@ ${ROOT} ${SELECTORS.subMenuItemActive.value} {
 
 ${ROOT} ${SELECTORS.bgaLink.value} {
   color: var(--ql-link) !important;
+}
+
+${ROOT} ${SELECTORS.playerName.value} {
+  color: ${theme.isDark ? '#7ad4d0' : '#0a6670'} !important;
 }
 
 ${ROOT} ${SELECTORS.omniForm.value} {
@@ -192,6 +197,81 @@ ${ROOT} ${SELECTORS.langRedirection.value} {
   color: var(--ql-text);
 }
 
+${ROOT} ${SELECTORS.gameTranslationWarning.value},
+${ROOT} ${SELECTORS.mainsiteTranslationWarning.value} {
+  background-color: #edbab7 !important;
+  background-image: none !important;
+  border: 1px solid #c98984 !important;
+  border-radius: var(--ql-radius) !important;
+  box-shadow: none !important;
+  color: #1c1c1c !important;
+}
+
+${ROOT} ${SELECTORS.gameTranslationWarning.value} a,
+${ROOT} ${SELECTORS.mainsiteTranslationWarning.value} a {
+  color: #1a3f73 !important;
+}
+
+${ROOT} ${SELECTORS.progressValueName.value},
+${ROOT} ${SELECTORS.progressValueNameFilled.value} {
+  color: #1c1c1c !important;
+}
+
+${ROOT} ${SELECTORS.progressValueLink.value} {
+  color: #1a3f73 !important;
+}
+
+${ROOT} ${SELECTORS.progressWhiteBackground.value} {
+  background-color: var(--ql-surface) !important;
+  color: var(--ql-text) !important;
+}
+
+${ROOT} ${SELECTORS.languagePreferenceTip.value} {
+  background-color: #ffffe0 !important;
+  color: #1c1c1c !important;
+}
+
+${ROOT} ${SELECTORS.languagePreferenceTip.value} a {
+  color: #1a3f73 !important;
+}
+
+${ROOT} ${SELECTORS.arenaDarkFillLabel.value} {
+  color: #ffffff !important;
+}
+
+${ROOT} ${SELECTORS.smallText.value} {
+  color: var(--ql-muted) !important;
+}
+
+${ROOT} ${SELECTORS.newsFullBlock.value} {
+  background: var(--ql-surface) !important;
+  background-image: none !important;
+  border: var(--ql-card-border);
+  border-radius: var(--ql-radius);
+  box-shadow: none !important;
+  color: var(--ql-text) !important;
+}
+
+${ROOT} ${SELECTORS.newsTitle.value} {
+  color: var(--ql-text) !important;
+}
+
+${ROOT} ${SELECTORS.newsDate.value} {
+  color: var(--ql-muted) !important;
+}
+
+${ROOT} ${SELECTORS.portletLink.value} {
+  color: var(--ql-link) !important;
+}
+
+${ROOT} ${SELECTORS.controlPanelTitle.value} {
+  color: var(--ql-text) !important;
+}
+
+${ROOT} ${SELECTORS.controlPanelSubtitle.value} {
+  color: var(--ql-muted) !important;
+}
+
 ${ROOT} ${SELECTORS.gameBrowserPanel.value} {
   background: transparent !important;
   background-image: none !important;
@@ -237,7 +317,6 @@ ${ROOT} ${SELECTORS.roundedbox.value},
 ${ROOT} ${SELECTORS.blockPanel.value},
 ${ROOT} ${SELECTORS.whiteblock.value},
 ${ROOT} ${SELECTORS.activePlayer.value},
-${ROOT} ${SELECTORS.gametableBox.value},
 ${ROOT} ${SELECTORS.gamesetupPanel.value},
 ${ROOT} ${SELECTORS.tableListItem.value},
 ${ROOT} ${SELECTORS.chatWindowLogs.value} {
@@ -250,14 +329,27 @@ ${ROOT} ${SELECTORS.chatWindowLogs.value} {
 }
 
 ${ROOT} ${SELECTORS.pageheader.value} {
-  background: transparent !important;
+  background-color: var(--ql-surface) !important;
   background-image: none !important;
-  border: 0;
+  border: var(--ql-card-border);
+  border-radius: var(--ql-radius);
   box-shadow: none !important;
   color: var(--ql-text);
+  margin-bottom: var(--ql-gap);
+  padding-bottom: var(--ql-pad);
+}
+
+${ROOT} ${SELECTORS.pageHeaderTitle.value} {
+  color: var(--ql-text) !important;
 }
 
 ${ROOT} ${SELECTORS.gametableBox.value} {
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+  color: var(--ql-text);
   padding: var(--ql-pad);
 }
 
@@ -304,6 +396,10 @@ ${ROOT} ${SELECTORS.bgaButton.value} {
   font-weight: 550;
 }
 
+${ROOT} ${SELECTORS.bgabuttonLabel.value} {
+  color: inherit !important;
+}
+
 ${ROOT} ${SELECTORS.bgabutton.value}:focus-visible,
 ${ROOT} ${SELECTORS.bgaButton.value}:focus-visible,
 ${ROOT} ${SELECTORS.filterTag.value}:focus-visible,
@@ -338,7 +434,7 @@ ${ROOT} ${SELECTORS.bgabuttonBlue.value},
 ${ROOT} ${SELECTORS.bgaButtonBlue.value} {
   background: var(--ql-accent) !important;
   background-image: none !important;
-  border-color: var(--ql-accent) !important;
+  border-color: ${theme.isDark ? 'var(--ql-link)' : 'var(--ql-accent)'} !important;
   color: var(--ql-accent-text) !important;
 }
 
@@ -457,6 +553,15 @@ ${GAME} ${SELECTORS.logs.value} {
   border-radius: var(--ql-radius);
   box-shadow: none !important;
   padding: var(--ql-pad);
+}
+
+${GAME} ${SELECTORS.logEntry.value} {
+  color: ${theme.isDark ? '#ff9b94' : '#ba0b00'} !important;
+}
+
+${ROOT} ${SELECTORS.logTimestamp.value},
+${ROOT} ${SELECTORS.chatTimestamp.value} {
+  color: var(--ql-muted) !important;
 }
 ${compactLineHeight}${profileCss ? `\n${profileCss}` : ''}
 `.trim();

@@ -1,3 +1,4 @@
+import { isLocalePreference } from '@/i18n/locales';
 import { PRESETS } from '@/presets';
 import { DEFAULT_SETTINGS, settingsFromPreset } from './defaults';
 import {
@@ -24,12 +25,14 @@ export function normalizeSettings(value: unknown): QuietLayerSettings {
 
   const candidate = value as Partial<QuietLayerSettings>;
   const presetId = isPresetId(candidate.presetId) ? candidate.presetId : DEFAULT_SETTINGS.presetId;
-  const preset = settingsFromPreset(presetId, DEFAULT_SETTINGS.enabled);
+  const locale = isLocalePreference(candidate.locale) ? candidate.locale : DEFAULT_SETTINGS.locale;
+  const preset = settingsFromPreset(presetId, DEFAULT_SETTINGS.enabled, locale);
   const visual = PRESETS[presetId].visual;
 
   return {
     enabled: typeof candidate.enabled === 'boolean' ? candidate.enabled : preset.enabled,
     presetId,
+    locale,
     fontFamily: isFontFamily(candidate.fontFamily) ? candidate.fontFamily : visual.fontFamily,
     fontSize: clamp(asNumber(candidate.fontSize, visual.fontSize), 13, 18),
     lineHeight: clamp(asNumber(candidate.lineHeight, visual.lineHeight), 1.25, 1.8),

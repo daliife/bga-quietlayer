@@ -23,6 +23,13 @@ describe('settings persistence', () => {
     await expect(readSettings()).resolves.toEqual(DEFAULT_SETTINGS);
   });
 
+  it('keeps the selected language when the preset changes', async () => {
+    await writeSettings({ ...DEFAULT_SETTINGS, locale: 'ca' });
+    await writeSettings(settingsFromPreset('quiet-dark', true, 'ca'));
+
+    await expect(readSettings()).resolves.toEqual(settingsFromPreset('quiet-dark', true, 'ca'));
+  });
+
   it('keeps the selected preset as the active look', async () => {
     await writeSettings(settingsFromPreset('focus-compact'));
     await updateSettings({ background: '#dde3ea', density: 'spacious' });

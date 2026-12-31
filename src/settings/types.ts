@@ -1,3 +1,5 @@
+import type { LocalePreference } from '@/i18n/locales';
+
 export const PRESET_IDS = ['quiet-light', 'neutral-soft', 'focus-compact', 'quiet-dark'] as const;
 
 export type PresetId = (typeof PRESET_IDS)[number];
@@ -30,6 +32,7 @@ export interface VisualSettings {
 export interface QuietLayerSettings extends VisualSettings {
   enabled: boolean;
   presetId: PresetId;
+  locale: LocalePreference;
 }
 
 export function isPresetId(value: unknown): value is PresetId {

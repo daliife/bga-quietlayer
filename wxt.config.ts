@@ -6,9 +6,10 @@ export default defineConfig({
   srcDir: 'src',
   modules: ['@wxt-dev/module-react'],
   manifest: ({ browser }) => ({
-    name: 'BGA QuietLayer',
+    default_locale: 'en',
+    name: '__MSG_extName__',
     short_name: 'QuietLayer',
-    description: 'A cleaner, calmer Board Game Arena.',
+    description: '__MSG_extDescription__',
     permissions: ['storage'],
     host_permissions: BGA_HOSTS,
     ...(browser === 'firefox'

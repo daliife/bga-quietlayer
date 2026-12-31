@@ -56,7 +56,8 @@ export function resolveTheme(settings: QuietLayerSettings): ResolvedTheme {
   const text = normalizeHex(settings.text);
   const isDark = relativeLuminance(bg) < 0.35;
   const density = DENSITY[settings.density];
-  const hairline = mixHex(surface, text, 0.12);
+  const hairline = mixHex(surface, text, isDark ? 0.18 : 0.16);
+  const cardLine = isDark ? mixHex(surface, text, 0.22) : mixHex(bg, text, 0.18);
   const controlBorder = readableControlBorder(surface, text, isDark ? 0.34 : 0.28);
   const border =
     settings.borderStyle === 'none'
@@ -70,7 +71,7 @@ export function resolveTheme(settings: QuietLayerSettings): ResolvedTheme {
     surface,
     surfaceMuted: mixHex(surface, bg, 0.55),
     text,
-    muted: readableMuted(text, bg, surface),
+    muted: readableMuted(text, bg, surface, isDark ? 0.28 : 0.38, isDark ? 7 : 4.5),
     border,
     hairline,
     controlBorder,
@@ -78,7 +79,7 @@ export function resolveTheme(settings: QuietLayerSettings): ResolvedTheme {
     accent,
     accentHover: isDark ? '#3072c4' : '#154a8f',
     accentText: contrastText(accent),
-    link: isDark ? '#8cb4e0' : '#1a57a7',
+    link: isDark ? '#a9c7ea' : '#1a57a7',
     radius: `${settings.borderRadius}px`,
     shadow: settings.removeShadows ? 'none' : '0 1px 2px rgba(0, 0, 0, 0.08)',
     font: FONT_STACKS[settings.fontFamily],
@@ -90,7 +91,9 @@ export function resolveTheme(settings: QuietLayerSettings): ResolvedTheme {
     footerText: '#f4f4f2',
     footerMuted: '#b8b8b4',
     cardBorder:
-      settings.borderStyle === 'none' ? `1px solid ${hairline}` : `1px solid ${border}`,
+      settings.borderStyle === 'strong'
+        ? `1px solid ${mixHex(surface, text, 0.32)}`
+        : `1px solid ${cardLine}`,
     applyFont: settings.fontFamily !== 'bga',
   };
 }

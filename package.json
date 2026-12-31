@@ -2,7 +2,7 @@
   "name": "bga-quietlayer",
   "version": "0.4.0",
   "private": true,
-  "description": "A cleaner, calmer Board Game Arena.",
+  "description": "A quieter look for Board Game Arena.",
   "type": "module",
   "packageManager": "pnpm@12.5.1",
   "scripts": {

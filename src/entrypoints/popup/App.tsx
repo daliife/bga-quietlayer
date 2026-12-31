@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react';
-import { PRESET_LIST } from '@/presets';
+import { LOCALE_LABELS, LOCALE_PREFERENCES, resolveLocale } from '@/i18n/locales';
+import { MESSAGES, translate } from '@/i18n/messages';
+import { PRESET_LIST, PRESETS } from '@/presets';
 import { DEFAULT_SETTINGS, settingsFromPreset } from '@/settings/defaults';
 import { readSettings, updateSettings, watchSettings, writeSettings } from '@/settings/storage';
+import type { LocalePreference } from '@/i18n/locales';
 import type { PresetId, QuietLayerSettings } from '@/settings/types';
 
 export default function App() {
   const [settings, setSettings] = useState<QuietLayerSettings>(DEFAULT_SETTINGS);
   const [ready, setReady] = useState(false);
+  const activePreset = PRESETS[settings.presetId] ?? PRESETS['quiet-light'];
+  const locale = resolveLocale(settings.locale);
+  const copy = MESSAGES[locale];
 
   useEffect(() => {
     let active = true;
@@ -30,28 +36,46 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   async function toggleEnabled() {
     const next = await updateSettings({ enabled: !settings.enabled });
     setSettings(next);
   }
 
   async function selectPreset(presetId: PresetId) {
-    const next = await writeSettings(settingsFromPreset(presetId, settings.enabled));
+    const next = await writeSettings(
+      settingsFromPreset(presetId, settings.enabled, settings.locale),
+    );
+    setSettings(next);
+  }
+
+  async function selectLocale(localePreference: LocalePreference) {
+    const next = await updateSettings({ locale: localePreference });
     setSettings(next);
   }
 
   return (
     <main className="popup">
       <header className="popup__header">
-        <p className="popup__eyebrow">Unofficial extension</p>
-        <h1>BGA QuietLayer</h1>
-        <p className="popup__tagline">A cleaner, calmer Board Game Arena.</p>
+        <img className="popup__mark" src="/icon.svg" alt="" width="36" height="36" />
+        <div>
+          <p className="popup__eyebrow">{copy.unofficial}</p>
+          <h1>BGA QuietLayer</h1>
+          <p className="popup__tagline">{copy.tagline}</p>
+        </div>
       </header>
 
       <section className="popup__panel">
         <div>
-          <strong>QuietLayer</strong>
-          <p>{settings.enabled ? 'Visual theme is on.' : 'Original Board Game Arena look.'}</p>
+          <strong>{copy.theme}</strong>
+          <p>
+            {settings.enabled
+              ? translate(locale, 'onUsing', { preset: activePreset.name })
+              : copy.off}
+          </p>
         </div>
         <button
           type="button"
@@ -62,34 +86,68 @@ export default function App() {
           onClick={() => void toggleEnabled()}
         >
           <span className="toggle__thumb" />
-          <span className="sr-only">{settings.enabled ? 'Disable QuietLayer' : 'Enable QuietLayer'}</span>
+          <span className="sr-only">{settings.enabled ? copy.turnOff : copy.turnOn}</span>
         </button>
       </section>
 
       <section className="popup__section">
         <div className="popup__section-head">
-          <strong>Preset</strong>
+          <strong>{copy.look}</strong>
+          <span>{copy.choosePreset}</span>
         </div>
-        <div className="preset-list">
-          {PRESET_LIST.map((preset) => (
-            <button
-              key={preset.id}
-              type="button"
-              className={settings.presetId === preset.id ? 'preset preset--active' : 'preset'}
-              disabled={!ready}
-              onClick={() => void selectPreset(preset.id)}
-            >
-              <span>{preset.name}</span>
-              <small>{preset.description}</small>
-            </button>
-          ))}
+        <div className="preset-list" role="listbox" aria-label={copy.choosePreset}>
+          {PRESET_LIST.map((preset) => {
+            const selected = settings.presetId === preset.id;
+
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                role="option"
+                aria-selected={selected}
+                className={selected ? 'preset preset--active' : 'preset'}
+                disabled={!ready}
+                onClick={() => void selectPreset(preset.id)}
+              >
+                <span
+                  className="preset__swatch"
+                  style={{ background: preset.visual.background }}
+                  aria-hidden="true"
+                >
+                  <span
+                    className="preset__swatch-card"
+                    style={{
+                      background: preset.visual.surface,
+                      borderColor: preset.visual.text,
+                    }}
+                  />
+                </span>
+                <span className="preset__copy">
+                  <span className="preset__name">{preset.name}</span>
+                  <small>{copy.presets[preset.id]}</small>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      <p className="popup__note">
-        BGA dark mode is under your avatar. Quiet Dark stays off if BGA dark is already on. Not
-        affiliated with Board Game Arena.
-      </p>
+      <label className="popup__language">
+        <span>{copy.language}</span>
+        <select
+          value={settings.locale}
+          disabled={!ready}
+          onChange={(event) => void selectLocale(event.target.value as LocalePreference)}
+        >
+          {LOCALE_PREFERENCES.map((preference) => (
+            <option key={preference} value={preference}>
+              {preference === 'auto' ? copy.autoLanguage : LOCALE_LABELS[preference]}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <p className="popup__note">{copy.note}</p>
     </main>
   );
 }

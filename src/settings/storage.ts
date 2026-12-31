@@ -8,6 +8,7 @@ export const settingsStorage = storage.defineItem<QuietLayerSettings>('local:qui
   version: SETTINGS_VERSION,
   migrations: {
     2: (oldValue) => normalizeSettings(oldValue),
+    3: (oldValue) => normalizeSettings(oldValue),
   },
 });
 

@@ -58,10 +58,11 @@ export function readableMuted(
   bg: string,
   surface: string,
   start = 0.38,
+  minRatio = 4.5,
 ): string {
   for (let amount = start; amount >= 0; amount -= 0.02) {
     const mixed = mixHex(text, bg, amount);
-    if (contrastRatio(mixed, bg) >= 4.5 && contrastRatio(mixed, surface) >= 4.5) {
+    if (contrastRatio(mixed, bg) >= minRatio && contrastRatio(mixed, surface) >= minRatio) {
       return mixed;
     }
   }

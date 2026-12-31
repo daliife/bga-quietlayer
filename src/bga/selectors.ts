@@ -115,6 +115,76 @@ export const SELECTORS = {
     verified: true,
     purpose: 'Language suggestion banner',
   },
+  gameTranslationWarning: {
+    value: '#game_translation_warning',
+    verified: true,
+    purpose: 'Table translation warning; CSS-confirmed',
+  },
+  mainsiteTranslationWarning: {
+    value: '#mainsite_translation_warning',
+    verified: true,
+    purpose: 'Site translation warning banner',
+  },
+  progressValueName: {
+    value: '.progressbar_valuename',
+    verified: true,
+    purpose: 'Progress bar label on the unfilled track',
+  },
+  progressValueNameFilled: {
+    value: '.progressbar_content .progressbar_valuename',
+    verified: true,
+    purpose: 'Progress bar label clipped to the filled track',
+  },
+  progressValueLink: {
+    value: '.progressbar_valuename a',
+    verified: true,
+    purpose: 'Links inside progress labels; tracks stay light in every preset',
+  },
+  progressWhiteBackground: {
+    value: '.progressbar_white_background',
+    verified: true,
+    purpose: 'News translation progress wrapper; CSS-confirmed',
+  },
+  languagePreferenceTip: {
+    value: '.language_preference_tip',
+    verified: true,
+    purpose: 'News language tip banner; CSS-confirmed',
+  },
+  arenaDarkFillLabel: {
+    value: '.arena_3 .progressbar_content .progressbar_valuename',
+    verified: true,
+    purpose: 'Arena label on the dark gray fill; CSS-confirmed',
+  },
+  smallText: {
+    value: '.smalltext',
+    verified: true,
+    purpose: 'Secondary table and player helper text',
+  },
+  newsDate: {
+    value: '.newsdate',
+    verified: true,
+    purpose: 'News article date',
+  },
+  newsTitle: {
+    value: '.news-full-block h3',
+    verified: true,
+    purpose: 'News article heading',
+  },
+  logEntry: {
+    value: '#logs .log',
+    verified: true,
+    purpose: 'Game log line; CSS-confirmed, live in-game pending',
+  },
+  logTimestamp: {
+    value: '#logs .timestamp',
+    verified: true,
+    purpose: 'Game log timestamp; CSS-confirmed, live in-game pending',
+  },
+  chatTimestamp: {
+    value: '.chatwindowlogs_zone .timestamp',
+    verified: true,
+    purpose: 'Chat log timestamp; CSS-confirmed',
+  },
   footer: { value: '#overall-footer', verified: true, purpose: 'Site footer' },
   footerTopButton: {
     value: '#overall_footer_topbutton',
@@ -184,6 +254,11 @@ export const SELECTORS = {
   roundedbox: { value: '.roundedbox', verified: true, purpose: 'Legacy rounded container' },
   gametableBox: { value: '#gametable_box', verified: true, purpose: 'Table lobby header panel' },
   pageheader: { value: '#pageheader', verified: true, purpose: 'Table lobby inner header surface' },
+  pageHeaderTitle: {
+    value: '#pageheader h2',
+    verified: true,
+    purpose: 'Table lobby heading inside the header panel',
+  },
   gamesetupPanel: { value: '#gamesetup_panel', verified: true, purpose: 'Table setup and options panel' },
   pageSectionLegacy: { value: '.pagesection', verified: true, purpose: 'Legacy table page section' },
   pageSectionLegacyTitle: {
@@ -202,12 +277,22 @@ export const SELECTORS = {
     purpose: 'Table option label',
   },
   activePlayer: { value: '.active_player', verified: true, purpose: 'Table player card' },
+  playerName: {
+    value: '.playername',
+    verified: true,
+    purpose: 'Player name link on table and lobby chrome',
+  },
   reputationBar: {
     value: '.progressbar_reputation',
     verified: true,
     purpose: 'Player reputation bar; keep original status colors',
   },
   bgabutton: { value: '.bgabutton', verified: true, purpose: 'Legacy BGA button' },
+  bgabuttonLabel: {
+    value: '.bgabutton span',
+    verified: true,
+    purpose: 'Legacy button label; BGA sets a fixed blue that fails on dark surfaces',
+  },
   bgabuttonBlue: { value: '.bgabutton_blue', verified: true, purpose: 'Legacy primary button' },
   bgabuttonGray: { value: '.bgabutton_gray', verified: true, purpose: 'Legacy secondary button' },
   bgabuttonRed: { value: '.bgabutton_red', verified: true, purpose: 'Legacy destructive or join button' },
@@ -301,10 +386,25 @@ export const SELECTORS = {
     verified: true,
     purpose: 'News sidebar portlet surface',
   },
+  portletLink: {
+    value: '.portlet__content a',
+    verified: true,
+    purpose: 'News sidebar links that keep the browser default blue',
+  },
   controlPanelMenu: {
     value: '.controlpanelmenu',
     verified: true,
     purpose: 'Community and control panel menu surface',
+  },
+  controlPanelTitle: {
+    value: '.controlpanelmenu .title',
+    verified: true,
+    purpose: 'Community control panel heading',
+  },
+  controlPanelSubtitle: {
+    value: '.controlpanelmenu .subtitle',
+    verified: true,
+    purpose: 'Community control panel helper text',
   },
   chatWindowLogs: {
     value: '.chatwindowlogs',
