@@ -14,12 +14,12 @@ The MVP visual layer is in place:
 - Quiet Light, Neutral Soft, Focus Compact, and Quiet Dark presets
 - Local settings persistence
 - A flatter, more modern site chrome: open layouts, quiet surfaces, hairline cards, and a plain footer
-- A separate in-game chrome layer for player panels and logs
+- A separate in-game chrome layer for the tableview shell, player panels, and logs
 - Empty game-profile registry, ready for later per-game CSS modules
 
 BGA already has native dark mode under the avatar. QuietLayer steps aside when that native dark theme is on. Quiet Dark is an optional QuietLayer theme for light BGA pages. Game boards, cards, tokens, and art stay untouched.
 
-Logged-in home, lobby, and live in-game chrome still need authenticated validation.
+Logged-in home and lobby have been checked with QuietLayer on. Live tableview chrome still needs the current build reloaded in the browser.
 
 ## Features
 
@@ -104,7 +104,7 @@ Use an authenticated Board Game Arena account for the pages that redirect visito
 
 1. Logged-in home
 2. Lobby and personal table lists
-3. A live game table, checking player panels and logs
+3. A live game table, checking the tableview bar, player panels, and logs inside the game iframe
 4. Confirm that boards, cards, tokens, and game art stay unchanged
 5. Toggle native BGA dark mode and confirm QuietLayer steps aside
 

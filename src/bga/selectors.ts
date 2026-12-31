@@ -89,6 +89,21 @@ export const SELECTORS = {
     verified: true,
     purpose: 'Muted action text such as Add on the game panel',
   },
+  gray78Text: {
+    value: '.text-bga-gray-78',
+    verified: true,
+    purpose: 'Default tableview top bar text color',
+  },
+  gray400Text: {
+    value: '.text-gray-400',
+    verified: true,
+    purpose: 'Faint secondary labels such as ranking captions',
+  },
+  chatNotifyLabel: {
+    value: '.chatbarinput_stopnotif, #chatbarinput_stopnotif_general',
+    verified: true,
+    purpose: 'Chat notification checkbox label on the wood chat dock',
+  },
   bgabuttonDisabled: {
     value: '.bgabutton_disabled',
     verified: true,
@@ -335,17 +350,47 @@ export const SELECTORS = {
   playerBoard: {
     value: '.player-board',
     verified: true,
-    purpose: 'Player panel chrome; CSS-confirmed, live in-game pending',
+    purpose: 'Player panel chrome; CSS-confirmed, live iframe pending',
   },
   logs: {
     value: '#logs',
     verified: true,
-    purpose: 'Game log container; CSS-confirmed, live in-game pending',
+    purpose: 'Game log container; CSS-confirmed, live iframe pending',
   },
   gameInterface: {
     value: 'body.game_interface',
     verified: true,
-    purpose: 'In-game page body flag; CSS-confirmed, live in-game pending',
+    purpose: 'In-game page body flag inside the tableview iframe; CSS-confirmed',
+  },
+  connectStatus: {
+    value: '#connect_status',
+    verified: true,
+    purpose: 'Game and table loading status box',
+  },
+  tableviewShell: {
+    value: '.bga-tableview-shell',
+    verified: true,
+    purpose: 'Modern tableview wrapper around the game iframe',
+  },
+  tableviewFrame: {
+    value: '.bga-tableview-frame',
+    verified: true,
+    purpose: 'Modern tableview iframe host',
+  },
+  tableviewTopbar: {
+    value: '.bga-tableview-topbar',
+    verified: true,
+    purpose: 'Modern tableview top bar that replaces the site menu',
+  },
+  tableviewTopbarControls: {
+    value: '.bga-tableview-topbar-controls',
+    verified: true,
+    purpose: 'Modern tableview top bar icon controls',
+  },
+  tableviewGameResults: {
+    value: '.bga-tableview-game-results',
+    verified: true,
+    purpose: 'Modern tableview end-of-game results strip',
   },
   tableModule: { value: '#table-module', verified: true, purpose: 'Table lobby module wrapper' },
   tableListItem: {
@@ -419,12 +464,17 @@ export const SELECTORS = {
   leftSide: {
     value: '#left-side',
     verified: true,
-    purpose: 'In-game left chrome column; CSS-confirmed, live in-game pending',
+    purpose: 'In-game left chrome column; CSS-confirmed, live iframe pending',
   },
   rightSide: {
     value: '#right-side',
     verified: true,
-    purpose: 'In-game right chrome column; CSS-confirmed, live in-game pending',
+    purpose: 'In-game right chrome column; CSS-confirmed, live iframe pending',
+  },
+  tableInfos: {
+    value: '#tableinfos',
+    verified: true,
+    purpose: 'In-game top bar table, move, and progress labels',
   },
 } as const;
 

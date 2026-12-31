@@ -50,6 +50,25 @@ describe('applySettings', () => {
     expect(getStyleElement()?.textContent).not.toContain('.game_image');
   });
 
+  it('applies tableview chrome without touching the game iframe board', () => {
+    document.documentElement.className = 'bga-tableview-page';
+    document.body.innerHTML = `
+      <div class="bga-tableview-shell">
+        <div class="bga-tableview-topbar"></div>
+        <div class="bga-tableview-frame">
+          <iframe title="game"></iframe>
+        </div>
+      </div>
+    `;
+
+    applySettings(DEFAULT_SETTINGS);
+
+    expect(document.documentElement.getAttribute(QUIETLAYER_ATTR)).toBe('on');
+    expect(getStyleElement()?.textContent).toContain('.bga-tableview-shell');
+    expect(getStyleElement()?.textContent).toContain('.bga-tableview-topbar');
+    expect(getStyleElement()?.textContent).not.toContain('#game_play_area');
+  });
+
   it('does not override native BGA dark mode', () => {
     document.documentElement.classList.add('dark');
     document.documentElement.setAttribute('data-theme', 'dark');

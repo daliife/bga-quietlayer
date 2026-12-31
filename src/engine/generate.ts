@@ -86,6 +86,40 @@ ${SITE} ${SELECTORS.mainContent.value} {
   background: transparent !important;
 }
 
+${ROOT} ${SELECTORS.tableviewShell.value},
+${ROOT} ${SELECTORS.tableviewFrame.value} {
+  background: var(--ql-bg) !important;
+  color: var(--ql-text);
+}
+
+${ROOT} ${SELECTORS.tableviewTopbar.value},
+${ROOT} ${SELECTORS.tableviewTopbar.value}${SELECTORS.gray78Text.value} {
+  background: var(--ql-surface) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--ql-hairline);
+  color: var(--ql-text) !important;
+}
+
+${ROOT} ${SELECTORS.tableviewTopbar.value} ${SELECTORS.gray78Text.value} {
+  color: var(--ql-text) !important;
+}
+
+${ROOT} ${SELECTORS.tableviewTopbarControls.value} {
+  color: var(--ql-muted) !important;
+}
+
+${ROOT} ${SELECTORS.tableviewGameResults.value} {
+  background: var(--ql-surface) !important;
+  background-image: none !important;
+  color: var(--ql-text);
+  border-color: var(--ql-hairline);
+}
+
+${ROOT} ${SELECTORS.connectStatus.value} {
+  color: var(--ql-text);
+}
+
 ${theme.applyFont ? `${ROOT} body {${fontRule}\n}` : ''}
 
 ${ROOT} ${SELECTORS.topbar.value},
@@ -96,7 +130,13 @@ ${ROOT} ${SELECTORS.subMenu.value} {
   background-image: none !important;
   box-shadow: none !important;
   border-bottom: 1px solid var(--ql-hairline);
-  color: var(--ql-text);
+  color: var(--ql-text) !important;
+}
+
+${ROOT} ${SELECTORS.tableInfos.value},
+${ROOT} ${SELECTORS.tableInfos.value} ${SELECTORS.gray78Text.value},
+${ROOT} ${SELECTORS.tableInfos.value} ${SELECTORS.gray400Text.value} {
+  color: var(--ql-text) !important;
 }
 
 ${ROOT} ${SELECTORS.menuItem.value},
@@ -187,6 +227,14 @@ ${ROOT} ${SELECTORS.playerMenuBottom.value} {
 
 ${ROOT} ${SELECTORS.gray211Text.value} {
   color: var(--ql-muted) !important;
+}
+
+${ROOT} ${SELECTORS.gray400Text.value} {
+  color: var(--ql-muted) !important;
+}
+
+${ROOT} ${SELECTORS.chatNotifyLabel.value} {
+  color: var(--ql-text) !important;
 }
 
 ${ROOT} ${SELECTORS.langRedirection.value} {
@@ -540,9 +588,14 @@ ${ROOT} ${SELECTORS.chatWindowLogsZone.value} {
   color: var(--ql-text);
 }
 
-${GAME} ${SELECTORS.logs.value},
 ${GAME} ${SELECTORS.leftSide.value},
 ${GAME} ${SELECTORS.rightSide.value} {
+  background: var(--ql-bg) !important;
+  background-image: none !important;
+  color: var(--ql-text);
+}
+
+${GAME} ${SELECTORS.playerBoard.value} {
   color: var(--ql-text);
 }
 
@@ -553,6 +606,7 @@ ${GAME} ${SELECTORS.logs.value} {
   border-radius: var(--ql-radius);
   box-shadow: none !important;
   padding: var(--ql-pad);
+  color: var(--ql-text);
 }
 
 ${GAME} ${SELECTORS.logEntry.value} {

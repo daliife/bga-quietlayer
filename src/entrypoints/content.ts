@@ -4,6 +4,7 @@ import { readSettings, watchSettings } from '@/settings/storage';
 
 export default defineContentScript({
   matches: ['https://boardgamearena.com/*', 'https://*.boardgamearena.com/*'],
+  allFrames: true,
   runAt: 'document_start',
   async main(ctx) {
     const { hostname } = window.location;

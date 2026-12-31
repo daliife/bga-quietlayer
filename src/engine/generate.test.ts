@@ -57,6 +57,9 @@ describe('generateCss', () => {
     expect(css).toContain('.bgabutton_purple');
     expect(css).toContain('.bga-button--teal');
     expect(css).toContain('.text-bga-gray-211');
+    expect(css).toContain('.text-gray-400');
+    expect(css).toContain('.text-bga-gray-78');
+    expect(css).toContain('.chatbarinput_stopnotif');
     expect(css).not.toContain('pointer-events');
     expect(css).not.toContain('display: none');
     expect(css).not.toContain('visibility: hidden');
@@ -67,6 +70,13 @@ describe('generateCss', () => {
     expect(css).toContain('--ql-card-border: 1px solid #bfbfbb');
     expect(css).toContain('--bga-player-panel-background');
     expect(css).toContain('body.game_interface #logs');
+    expect(css).toContain('body.game_interface #left-side');
+    expect(css).toContain('body.game_interface .player-board');
+    expect(css).toContain('.bga-tableview-shell');
+    expect(css).toContain('.bga-tableview-topbar');
+    expect(css).toContain('#tableinfos');
+    expect(css).toContain('.bga-tableview-game-results');
+    expect(css).toContain('#connect_status');
     expect(css).not.toContain('.progressbar_reputation');
     expect(css).not.toContain('.bga-table-list-item__background');
     expect(css).not.toContain('.game_image');
