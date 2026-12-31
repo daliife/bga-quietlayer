@@ -32,10 +32,10 @@ export const MESSAGES: Record<LocaleId, Messages> = {
     turnOn: 'Turn QuietLayer on',
     note: 'If BGA dark mode is already on, QuietLayer steps aside. Not affiliated with Board Game Arena.',
     presets: {
-      'quiet-light': 'Cool gray page with white panels.',
-      'neutral-soft': 'Warm paper tones and softer contrast.',
-      'focus-compact': 'Tighter spacing and smaller type.',
-      'quiet-dark': 'Dark page and panels. Native BGA dark still wins.',
+      'quiet-light': 'Everyday cool gray with quiet white panels.',
+      'neutral-soft': 'Warm paper surfaces for longer sessions.',
+      'focus-compact': 'Denser layout with clearer edges for scanning.',
+      'quiet-dark': 'Dark page with lifted panels. Native BGA dark still wins.',
     },
   },
   ca: {
@@ -52,10 +52,10 @@ export const MESSAGES: Record<LocaleId, Messages> = {
     turnOn: 'Activa QuietLayer',
     note: 'Si el mode fosc de BGA ja és actiu, QuietLayer es retira. No està afiliada amb Board Game Arena.',
     presets: {
-      'quiet-light': 'Pàgina gris freda amb panells blancs.',
-      'neutral-soft': 'Tons de paper càlid i contrast més suau.',
-      'focus-compact': 'Espaiat més just i tipografia més petita.',
-      'quiet-dark': 'Pàgina i panells foscos. El mode fosc de BGA continua tenint prioritat.',
+      'quiet-light': 'Gris fred per al dia a dia, amb panells blancs discrets.',
+      'neutral-soft': 'Superfícies de paper càlid per a sessions llargues.',
+      'focus-compact': 'Més dens, amb vores més clares per revisar ràpid.',
+      'quiet-dark': 'Pàgina fosca amb panells elevats. El mode fosc de BGA continua tenint prioritat.',
     },
   },
   es: {
@@ -72,10 +72,10 @@ export const MESSAGES: Record<LocaleId, Messages> = {
     turnOn: 'Activar QuietLayer',
     note: 'Si el modo oscuro de BGA ya está activo, QuietLayer se aparta. No está afiliada a Board Game Arena.',
     presets: {
-      'quiet-light': 'Página gris fría con paneles blancos.',
-      'neutral-soft': 'Tonos de papel cálido y contraste más suave.',
-      'focus-compact': 'Espaciado más justo y tipografía más pequeña.',
-      'quiet-dark': 'Página y paneles oscuros. El modo oscuro de BGA sigue teniendo prioridad.',
+      'quiet-light': 'Gris frío para el día a día, con paneles blancos discretos.',
+      'neutral-soft': 'Superficies de papel cálido para sesiones largas.',
+      'focus-compact': 'Más denso, con bordes más claros para revisar rápido.',
+      'quiet-dark': 'Página oscura con paneles elevados. El modo oscuro de BGA sigue teniendo prioridad.',
     },
   },
   fr: {
@@ -92,10 +92,10 @@ export const MESSAGES: Record<LocaleId, Messages> = {
     turnOn: 'Activer QuietLayer',
     note: 'Si le mode sombre de BGA est déjà actif, QuietLayer s’efface. Non affiliée à Board Game Arena.',
     presets: {
-      'quiet-light': 'Page gris froid avec panneaux blancs.',
-      'neutral-soft': 'Tons papier chauds et contraste plus doux.',
-      'focus-compact': 'Espacement plus serré et texte plus petit.',
-      'quiet-dark': 'Page et panneaux sombres. Le mode sombre de BGA reste prioritaire.',
+      'quiet-light': 'Gris froid du quotidien, avec panneaux blancs discrets.',
+      'neutral-soft': 'Surfaces papier chaudes pour les longues sessions.',
+      'focus-compact': 'Plus dense, avec des bords plus nets pour parcourir vite.',
+      'quiet-dark': 'Page sombre avec panneaux surélevés. Le mode sombre de BGA reste prioritaire.',
     },
   },
   de: {
@@ -112,10 +112,10 @@ export const MESSAGES: Record<LocaleId, Messages> = {
     turnOn: 'QuietLayer einschalten',
     note: 'Wenn der dunkle BGA-Modus schon aktiv ist, tritt QuietLayer zurück. Nicht mit Board Game Arena verbunden.',
     presets: {
-      'quiet-light': 'Kühle graue Seite mit weißen Flächen.',
-      'neutral-soft': 'Warme Papiertöne und weicherer Kontrast.',
-      'focus-compact': 'Engerer Abstand und kleinere Schrift.',
-      'quiet-dark': 'Dunkle Seite und Flächen. Der dunkle BGA-Modus hat weiter Vorrang.',
+      'quiet-light': 'Kühles Grau für den Alltag, mit ruhigen weißen Flächen.',
+      'neutral-soft': 'Warme Papierflächen für längere Sitzungen.',
+      'focus-compact': 'Dichter, mit klareren Kanten zum schnellen Prüfen.',
+      'quiet-dark': 'Dunkle Seite mit angehobenen Flächen. Der dunkle BGA-Modus hat weiter Vorrang.',
     },
   },
   it: {
@@ -132,10 +132,10 @@ export const MESSAGES: Record<LocaleId, Messages> = {
     turnOn: 'Attiva QuietLayer',
     note: 'Se la modalità scura di BGA è già attiva, QuietLayer si fa da parte. Non affiliata a Board Game Arena.',
     presets: {
-      'quiet-light': 'Pagina grigio freddo con pannelli bianchi.',
-      'neutral-soft': 'Toni carta caldi e contrasto più morbido.',
-      'focus-compact': 'Spaziatura più stretta e testo più piccolo.',
-      'quiet-dark': 'Pagina e pannelli scuri. La modalità scura di BGA resta prioritaria.',
+      'quiet-light': 'Grigio freddo per tutti i giorni, con pannelli bianchi discreti.',
+      'neutral-soft': 'Superfici di carta calda per sessioni lunghe.',
+      'focus-compact': 'Più denso, con bordi più chiari per scorrere in fretta.',
+      'quiet-dark': 'Pagina scura con pannelli in rilievo. La modalità scura di BGA resta prioritaria.',
     },
   },
   pt: {
@@ -152,10 +152,10 @@ export const MESSAGES: Record<LocaleId, Messages> = {
     turnOn: 'Ativar QuietLayer',
     note: 'Se o modo escuro do BGA já estiver ativo, o QuietLayer afasta-se. Não é afiliada ao Board Game Arena.',
     presets: {
-      'quiet-light': 'Página cinzenta fria com painéis brancos.',
-      'neutral-soft': 'Tons de papel quente e contraste mais suave.',
-      'focus-compact': 'Espaçamento mais justo e texto mais pequeno.',
-      'quiet-dark': 'Página e painéis escuros. O modo escuro do BGA continua a ter prioridade.',
+      'quiet-light': 'Cinzento frio para o dia a dia, com painéis brancos discretos.',
+      'neutral-soft': 'Superfícies de papel quente para sessões longas.',
+      'focus-compact': 'Mais denso, com bordos mais claros para rever depressa.',
+      'quiet-dark': 'Página escura com painéis elevados. O modo escuro do BGA continua a ter prioridade.',
     },
   },
 };

@@ -313,10 +313,90 @@ export const SELECTORS = {
   bgabuttonRed: { value: '.bgabutton_red', verified: true, purpose: 'Legacy destructive or join button' },
   bgaButton: { value: '.bga-button', verified: true, purpose: 'Current BGA button' },
   bgaButtonBlue: { value: '.bga-button--blue', verified: true, purpose: 'Current primary button' },
+  bgaButtonGray: {
+    value: '.bga-button--gray',
+    verified: true,
+    purpose: 'Current secondary button; CSS-confirmed ::after outline',
+  },
   bgaButtonTeal: {
     value: '.bga-button--teal',
     verified: true,
     purpose: 'Current teal secondary action button',
+  },
+  bgaButtonRed: {
+    value: '.bga-button--red',
+    verified: true,
+    purpose: 'Current destructive button; CSS-confirmed',
+  },
+  bgaButtonGreen: {
+    value: '.bga-button--green',
+    verified: true,
+    purpose: 'Current green button; CSS-confirmed',
+  },
+  bgaButtonYellow: {
+    value: '.bga-button--yellow',
+    verified: true,
+    purpose: 'Current yellow button; CSS-confirmed',
+  },
+  bgaButtonPurple: {
+    value: '.bga-button--purple',
+    verified: true,
+    purpose: 'Current purple button; CSS-confirmed',
+  },
+  bgaButtonGreenOnBlue: {
+    value: '.bga-button--green-on-blue',
+    verified: true,
+    purpose: 'Current split green-on-blue button; CSS-confirmed',
+  },
+  bgaButtonGreenOnGray: {
+    value: '.bga-button--green-on-gray',
+    verified: true,
+    purpose: 'Current split green-on-gray button; CSS-confirmed',
+  },
+  bgaButtonLightGreen: {
+    value: '.bga-button--light-green',
+    verified: true,
+    purpose: 'Current light green button; CSS-confirmed',
+  },
+  bgaButtonWhite: {
+    value: '.bga-button--white',
+    verified: true,
+    purpose: 'Current white button; CSS-confirmed',
+  },
+  bgaButtonTransparent: {
+    value: '.bga-button--transparent',
+    verified: true,
+    purpose: 'Current transparent button; CSS-confirmed',
+  },
+  bgaButtonDarkgray: {
+    value: '.bga-button--darkgray',
+    verified: true,
+    purpose: 'Current dark gray button; CSS-confirmed',
+  },
+  bgaButtonOrange: {
+    value: '.bga-button--orange',
+    verified: true,
+    purpose: 'Current orange button; CSS-confirmed',
+  },
+  bgaButtonHolder: {
+    value: '.bga-button-holder',
+    verified: true,
+    purpose: 'Current button wrapper that carries the native drop shadow',
+  },
+  bgaButtonHolderRinged: {
+    value: '.bga-button-holder--ringed',
+    verified: true,
+    purpose: 'Current button wrapper with a status ring; keep the ring',
+  },
+  bgabuttonSquare: {
+    value: '.bgabutton_square',
+    verified: true,
+    purpose: 'Legacy square button; CSS-confirmed',
+  },
+  bgaButtonSquare: {
+    value: '.bga-button--square',
+    verified: true,
+    purpose: 'Current square button; CSS-confirmed',
   },
   bgabuttonPurple: {
     value: '.bgabutton_purple',

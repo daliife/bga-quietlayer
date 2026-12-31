@@ -111,14 +111,22 @@ export default function App() {
               >
                 <span
                   className="preset__swatch"
-                  style={{ background: preset.visual.background }}
+                  style={{
+                    background: preset.visual.background,
+                    borderRadius: Math.max(6, Math.round(preset.visual.borderRadius * 0.7)),
+                  }}
                   aria-hidden="true"
                 >
                   <span
                     className="preset__swatch-card"
                     style={{
                       background: preset.visual.surface,
-                      borderColor: preset.visual.text,
+                      borderColor:
+                        preset.visual.borderStyle === 'none'
+                          ? 'rgb(0 0 0 / 0.14)'
+                          : preset.visual.text,
+                      borderWidth: preset.visual.borderStyle === 'strong' ? 2 : 1,
+                      borderRadius: Math.max(3, Math.round(preset.visual.borderRadius / 3)),
                     }}
                   />
                 </span>

@@ -93,7 +93,9 @@ export function resolveTheme(settings: QuietLayerSettings): ResolvedTheme {
     cardBorder:
       settings.borderStyle === 'strong'
         ? `1px solid ${mixHex(surface, text, 0.32)}`
-        : `1px solid ${cardLine}`,
+        : settings.borderStyle === 'subtle'
+          ? `1px solid ${mixHex(surface, text, isDark ? 0.28 : 0.24)}`
+          : `1px solid ${cardLine}`,
     applyFont: settings.fontFamily !== 'bga',
   };
 }

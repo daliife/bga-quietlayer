@@ -33,7 +33,7 @@ describe('applySettings', () => {
     });
 
     expect(document.documentElement.getAttribute(QUIETLAYER_ATTR)).toBe('on');
-    expect(getStyleElement()?.textContent).toContain('--ql-bg: #0f0f0f');
+    expect(getStyleElement()?.textContent).toContain('--ql-bg: #101010');
   });
 
   it('applies table chrome without requiring a live game board', () => {

@@ -39,6 +39,12 @@ describe('generateCss', () => {
     expect(css).toContain('.active_player');
     expect(css).toContain('.bgabutton_blue');
     expect(css).toContain('.bgabutton_red');
+    expect(css).toContain('.bgabutton::after');
+    expect(css).toContain('.bga-button::after');
+    expect(css).toContain('content: none !important');
+    expect(css).toContain('.bga-button--gray');
+    expect(css).toContain('.bga-button-holder');
+    expect(css).toContain('.bgabutton_red:hover');
     expect(css).toContain('.bga-table-list-item__main');
     expect(css).toContain('.bga-table-list-item__players-list');
     expect(css).toContain('.bga-table-list-item {\n  box-sizing: border-box;\n}');
@@ -90,7 +96,7 @@ describe('generateCss', () => {
 
     expect(light).toContain(':not(:has(body.game_interface))');
     expect(light).toContain('background-image: none !important');
-    expect(dark).toContain('--ql-bg: #0f0f0f');
+    expect(dark).toContain('--ql-bg: #101010');
     expect(dark).toContain('background-image: none !important');
   });
 
@@ -99,12 +105,21 @@ describe('generateCss', () => {
     const compact = generateCss(settingsFromPreset('focus-compact'));
     const dark = generateCss(settingsFromPreset('quiet-dark'));
 
-    expect(soft).toContain('--ql-bg: #e6dccb');
+    expect(soft).toContain('--ql-bg: #e7dcc8');
+    expect(soft).toContain('--ql-surface: #fffaf3');
+    expect(soft).toContain('--ql-radius: 14px');
+    expect(soft).toContain('--ql-card-border: 1px solid #c8beac');
     expect(compact).toContain('--ql-pad: 8px');
+    expect(compact).toContain('--ql-radius: 8px');
+    expect(compact).toContain('--ql-card-border: 1px solid #b6b6b6');
+    expect(dark).toContain('--ql-bg: #101010');
+    expect(dark).toContain('--ql-surface: #2c2c2c');
+    expect(dark).toContain('--ql-card-border: 1px solid #646464');
     expect(dark).toContain('--ql-accent: #2f6fbf');
     expect(dark).toContain('--ql-text: #f5f5f3');
     expect(dark).toContain('#ff9b94');
     expect(soft).not.toContain('#ff9b94');
+    expect(compact).not.toContain('--ql-card-border: 1px solid #bfbfbb');
   });
 
   it('applies user overrides without changing the selected preset id', () => {

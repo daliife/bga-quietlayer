@@ -440,8 +440,28 @@ ${ROOT} ${SELECTORS.bgabutton.value},
 ${ROOT} ${SELECTORS.bgaButton.value} {
   background-image: none !important;
   box-shadow: none !important;
+  border: 1px solid transparent !important;
   border-radius: var(--ql-radius) !important;
   font-weight: 550;
+}
+
+${ROOT} ${SELECTORS.bgabutton.value}::before,
+${ROOT} ${SELECTORS.bgabutton.value}::after,
+${ROOT} ${SELECTORS.bgaButton.value}::before,
+${ROOT} ${SELECTORS.bgaButton.value}::after {
+  content: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+${ROOT} ${SELECTORS.bgabuttonSquare.value},
+${ROOT} ${SELECTORS.bgaButtonSquare.value} {
+  border-radius: 0 !important;
+}
+
+${ROOT} ${SELECTORS.bgaButtonHolder.value}:not(${SELECTORS.bgaButtonHolderRinged.value}) {
+  box-shadow: none !important;
+  border-radius: var(--ql-radius) !important;
 }
 
 ${ROOT} ${SELECTORS.bgabuttonLabel.value} {
@@ -458,7 +478,8 @@ ${ROOT} ${SELECTORS.omniButton.value}:focus-visible {
 }
 
 ${ROOT} ${SELECTORS.bgabuttonGray.value},
-${ROOT} ${SELECTORS.bgaButton.value}:not(${SELECTORS.bgaButtonBlue.value}):not(${SELECTORS.bgaButtonTeal.value}) {
+${ROOT} ${SELECTORS.bgaButtonGray.value},
+${ROOT} ${SELECTORS.bgaButton.value}:not(${SELECTORS.bgaButtonBlue.value}):not(${SELECTORS.bgaButtonTeal.value}):not(${SELECTORS.bgaButtonRed.value}):not(${SELECTORS.bgaButtonGreen.value}):not(${SELECTORS.bgaButtonYellow.value}):not(${SELECTORS.bgaButtonPurple.value}):not(${SELECTORS.bgaButtonDarkgray.value}):not(${SELECTORS.bgaButtonOrange.value}):not(${SELECTORS.bgaButtonLightGreen.value}):not(${SELECTORS.bgaButtonGreenOnBlue.value}):not(${SELECTORS.bgaButtonGreenOnGray.value}):not(${SELECTORS.bgaButtonTransparent.value}) {
   background: var(--ql-surface) !important;
   background-image: none !important;
   border: 1px solid var(--ql-control-border) !important;
@@ -466,14 +487,31 @@ ${ROOT} ${SELECTORS.bgaButton.value}:not(${SELECTORS.bgaButtonBlue.value}):not($
 }
 
 ${ROOT} ${SELECTORS.bgabuttonGray.value}:hover,
-${ROOT} ${SELECTORS.bgaButton.value}:not(${SELECTORS.bgaButtonBlue.value}):not(${SELECTORS.bgaButtonTeal.value}):hover {
+${ROOT} ${SELECTORS.bgabuttonGray.value}:active,
+${ROOT} ${SELECTORS.bgaButtonGray.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonGray.value}:active,
+${ROOT} ${SELECTORS.bgaButton.value}:not(${SELECTORS.bgaButtonBlue.value}):not(${SELECTORS.bgaButtonTeal.value}):not(${SELECTORS.bgaButtonRed.value}):not(${SELECTORS.bgaButtonGreen.value}):not(${SELECTORS.bgaButtonYellow.value}):not(${SELECTORS.bgaButtonPurple.value}):not(${SELECTORS.bgaButtonDarkgray.value}):not(${SELECTORS.bgaButtonOrange.value}):not(${SELECTORS.bgaButtonLightGreen.value}):not(${SELECTORS.bgaButtonGreenOnBlue.value}):not(${SELECTORS.bgaButtonGreenOnGray.value}):not(${SELECTORS.bgaButtonTransparent.value}):hover,
+${ROOT} ${SELECTORS.bgaButton.value}:not(${SELECTORS.bgaButtonBlue.value}):not(${SELECTORS.bgaButtonTeal.value}):not(${SELECTORS.bgaButtonRed.value}):not(${SELECTORS.bgaButtonGreen.value}):not(${SELECTORS.bgaButtonYellow.value}):not(${SELECTORS.bgaButtonPurple.value}):not(${SELECTORS.bgaButtonDarkgray.value}):not(${SELECTORS.bgaButtonOrange.value}):not(${SELECTORS.bgaButtonLightGreen.value}):not(${SELECTORS.bgaButtonGreenOnBlue.value}):not(${SELECTORS.bgaButtonGreenOnGray.value}):not(${SELECTORS.bgaButtonTransparent.value}):active {
   background: var(--ql-surface-muted) !important;
+  background-image: none !important;
 }
 
-${ROOT} ${SELECTORS.bgaButtonTeal.value} {
+${ROOT} ${SELECTORS.bgaButtonTransparent.value},
+${ROOT} ${SELECTORS.bgaButtonTransparent.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonTransparent.value}:active {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+}
+
+${ROOT} ${SELECTORS.bgaButtonTeal.value},
+${ROOT} ${SELECTORS.bgaButtonTeal.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonTeal.value}:active {
   background: #0b6f7c !important;
   background-image: none !important;
-  border-color: #0b6f7c !important;
+  border: 1px solid #0b6f7c !important;
   color: #ffffff !important;
   box-shadow: none !important;
 }
@@ -482,54 +520,101 @@ ${ROOT} ${SELECTORS.bgabuttonBlue.value},
 ${ROOT} ${SELECTORS.bgaButtonBlue.value} {
   background: var(--ql-accent) !important;
   background-image: none !important;
-  border-color: ${theme.isDark ? 'var(--ql-link)' : 'var(--ql-accent)'} !important;
+  border: 1px solid ${theme.isDark ? 'var(--ql-link)' : 'var(--ql-accent)'} !important;
   color: var(--ql-accent-text) !important;
 }
 
 ${ROOT} ${SELECTORS.bgabuttonBlue.value}:hover,
-${ROOT} ${SELECTORS.bgaButtonBlue.value}:hover {
+${ROOT} ${SELECTORS.bgabuttonBlue.value}:active,
+${ROOT} ${SELECTORS.bgaButtonBlue.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonBlue.value}:active {
   background: var(--ql-accent-hover) !important;
+  background-image: none !important;
   border-color: var(--ql-accent-hover) !important;
 }
 
-${ROOT} ${SELECTORS.bgabuttonRed.value} {
+${ROOT} ${SELECTORS.bgabuttonRed.value},
+${ROOT} ${SELECTORS.bgabuttonRed.value}:hover,
+${ROOT} ${SELECTORS.bgabuttonRed.value}:active,
+${ROOT} ${SELECTORS.bgaButtonRed.value},
+${ROOT} ${SELECTORS.bgaButtonRed.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonRed.value}:active {
   background: var(--ql-danger) !important;
   background-image: none !important;
-  border-color: var(--ql-danger) !important;
+  border: 1px solid var(--ql-danger) !important;
   color: #ffffff !important;
 }
 
-${ROOT} ${SELECTORS.bgabuttonPurple.value} {
+${ROOT} ${SELECTORS.bgabuttonPurple.value},
+${ROOT} ${SELECTORS.bgabuttonPurple.value}:hover,
+${ROOT} ${SELECTORS.bgabuttonPurple.value}:active,
+${ROOT} ${SELECTORS.bgaButtonPurple.value},
+${ROOT} ${SELECTORS.bgaButtonPurple.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonPurple.value}:active {
   background: #6a279e !important;
   background-image: none !important;
-  border-color: #6a279e !important;
+  border: 1px solid #6a279e !important;
   color: #ffffff !important;
 }
 
-${ROOT} ${SELECTORS.bgabuttonGreen.value} {
+${ROOT} ${SELECTORS.bgabuttonGreen.value},
+${ROOT} ${SELECTORS.bgabuttonGreen.value}:hover,
+${ROOT} ${SELECTORS.bgabuttonGreen.value}:active,
+${ROOT} ${SELECTORS.bgaButtonGreen.value},
+${ROOT} ${SELECTORS.bgaButtonGreen.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonGreen.value}:active,
+${ROOT} ${SELECTORS.bgaButtonLightGreen.value},
+${ROOT} ${SELECTORS.bgaButtonLightGreen.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonLightGreen.value}:active,
+${ROOT} ${SELECTORS.bgaButtonGreenOnBlue.value},
+${ROOT} ${SELECTORS.bgaButtonGreenOnBlue.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonGreenOnBlue.value}:active,
+${ROOT} ${SELECTORS.bgaButtonGreenOnGray.value},
+${ROOT} ${SELECTORS.bgaButtonGreenOnGray.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonGreenOnGray.value}:active {
   background: #4f6b1d !important;
   background-image: none !important;
-  border-color: #4f6b1d !important;
+  border: 1px solid #4f6b1d !important;
   color: #ffffff !important;
 }
 
-${ROOT} ${SELECTORS.bgabuttonYellow.value} {
+${ROOT} ${SELECTORS.bgabuttonYellow.value},
+${ROOT} ${SELECTORS.bgabuttonYellow.value}:hover,
+${ROOT} ${SELECTORS.bgabuttonYellow.value}:active,
+${ROOT} ${SELECTORS.bgaButtonYellow.value},
+${ROOT} ${SELECTORS.bgaButtonYellow.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonYellow.value}:active {
   background: #e0d23a !important;
   background-image: none !important;
-  border-color: #e0d23a !important;
+  border: 1px solid #e0d23a !important;
   color: #1a1a1a !important;
 }
 
-${ROOT} ${SELECTORS.bgabuttonDarkgray.value} {
+${ROOT} ${SELECTORS.bgabuttonDarkgray.value},
+${ROOT} ${SELECTORS.bgabuttonDarkgray.value}:hover,
+${ROOT} ${SELECTORS.bgabuttonDarkgray.value}:active,
+${ROOT} ${SELECTORS.bgaButtonDarkgray.value},
+${ROOT} ${SELECTORS.bgaButtonDarkgray.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonDarkgray.value}:active {
   background: #5c5c5c !important;
   background-image: none !important;
-  border-color: #5c5c5c !important;
+  border: 1px solid #5c5c5c !important;
+  color: #ffffff !important;
+}
+
+${ROOT} ${SELECTORS.bgaButtonOrange.value},
+${ROOT} ${SELECTORS.bgaButtonOrange.value}:hover,
+${ROOT} ${SELECTORS.bgaButtonOrange.value}:active {
+  background: #c45a22 !important;
+  background-image: none !important;
+  border: 1px solid #c45a22 !important;
   color: #ffffff !important;
 }
 
 ${ROOT} ${SELECTORS.bgabuttonDisabled.value} {
   background: var(--ql-surface-muted) !important;
-  border-color: var(--ql-hairline) !important;
+  background-image: none !important;
+  border: 1px solid var(--ql-hairline) !important;
   color: var(--ql-muted) !important;
 }
 
